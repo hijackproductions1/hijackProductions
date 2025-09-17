@@ -366,9 +366,12 @@
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script>
         (function() {
-            emailjs.init("Nc5dMKyqo5-yxk-qA");
+            emailjs.init({
+                publicKey: "GZty5BWMb8qfO0Uxi"  // ✅ Correct for v4 SDK
+            });
         })();
     </script>
+    
     <script src="script.js"></script>
 </body>
 </html>

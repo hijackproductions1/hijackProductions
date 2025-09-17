@@ -1,25 +1,26 @@
+// Handle form submission
 document.getElementById("contact-form").addEventListener("submit", function(event) {
-    event.preventDefault(); // Prevents form from refreshing the page
+    event.preventDefault(); // Prevents page refresh
 
+    // Collect form values
     let params = {
         name: document.getElementById("name").value.trim(),
         email: document.getElementById("email").value.trim(),
         message: document.getElementById("message").value.trim()
     };
 
-    const serviceID = "service_yjxq022";
-    const templateID = "template_tlm2zdo";
+    const serviceID = "service_iddsf68";   // your service ID
+    const templateID = "template_6jd81jm"; // your template ID
 
+    // Send email
     emailjs.send(serviceID, templateID, params)
     .then(response => {
-        console.log("Email sent successfully:", response);
+        console.log("✅ Email sent successfully:", response);
         alert("Your message has been sent successfully!");
-        
-        // Clear form fields after successful submission
         document.getElementById("contact-form").reset();
     })
     .catch(error => {
-        console.error("Error sending email:", error);
+        console.error("❌ Error sending email:", error);
         alert("Failed to send email. Please try again later.");
     });
 });
