@@ -38,12 +38,12 @@ document.getElementById("contact-form").addEventListener("submit", function(even
         });
     }
 
-    // Auto-rotation every 10 seconds
+    // Auto-rotation every 7 seconds
     function startSlider() {
         intervalId = setInterval(() => {
             currentIndex = (currentIndex + 1) % sliderItems.length;
             showSlide(currentIndex);
-        }, 10000); // 10 seconds
+        }, 7000);
     }
 
     // Stop auto-rotation temporarily on manual interaction
@@ -68,3 +68,21 @@ document.getElementById("contact-form").addEventListener("submit", function(even
     // Start the slider on page load
     showSlide(currentIndex); // Show the first slide immediately
     startSlider();
+
+// Close modal then scroll to contact for CTA buttons
+document.addEventListener('click', function(e) {
+    const target = e.target.closest('a.btn, button.btn');
+    if (!target) return;
+    const href = target.getAttribute('href');
+    if (href === '#contact') {
+        const openModalEl = document.querySelector('.modal.show');
+        if (openModalEl) {
+            const modal = bootstrap.Modal.getInstance(openModalEl) || new bootstrap.Modal(openModalEl);
+            modal.hide();
+            setTimeout(() => {
+                document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
+            }, 250);
+            e.preventDefault();
+        }
+    }
+});
